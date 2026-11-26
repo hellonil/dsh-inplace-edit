@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">编辑并重发的三步</title>
+  <desc id="flow-desc">回合结束后点铅笔，修改原文，仍在当前会话里重新发送。</desc>
+  <rect width="1200" height="360" rx="28" fill="#101114"/>
+  <text x="64" y="72" fill="#F5F6FA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="40" font-weight="700">三步完成</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif">
+    <g transform="translate(64 112)">
+      <rect width="300" height="188" rx="20" fill="#181A22"/>
+      <text x="28" y="52" fill="#9AA8FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">01</text>
+      <text x="28" y="100" fill="#F5F6FA" font-size="32" font-weight="700">回合结束</text>
+      <text x="28" y="144" fill="#C9CDD8" font-size="22">回答已经写完</text>
+    </g>
+    <g transform="translate(450 112)">
+      <rect width="300" height="188" rx="20" fill="#181A22"/>
+      <text x="28" y="52" fill="#9AA8FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">02</text>
+      <text x="28" y="100" fill="#F5F6FA" font-size="32" font-weight="700">点铅笔</text>
+      <text x="28" y="144" fill="#C9CDD8" font-size="22">改这条提示的原文</text>
+    </g>
+    <g transform="translate(836 112)">
+      <rect width="300" height="188" rx="20" fill="#181A22"/>
+      <text x="28" y="52" fill="#9AA8FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">03</text>
+      <text x="28" y="100" fill="#F5F6FA" font-size="32" font-weight="700">同一会话</text>
+      <text x="28" y="144" fill="#C9CDD8" font-size="22">从这里重新发送</text>
+    </g>
+  </g>
+  <path d="M380 206H434" stroke="#5B6CFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M422 196L434 206L422 216" stroke="#5B6CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M766 206H820" stroke="#5B6CFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M808 196L820 206L808 216" stroke="#5B6CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
