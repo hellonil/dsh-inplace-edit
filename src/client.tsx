@@ -13,15 +13,35 @@ const STYLE = `
   font: inherit;
 }
 .dsh-inplace-edit-open {
-  border: 0;
-  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(28px + var(--dsh-content-font-delta, 0px));
+  height: calc(28px + var(--dsh-content-font-delta, 0px));
+  padding: 6px;
+  border: none;
+  border-radius: var(--dsw-radius-sm, 6px);
   background: transparent;
-  color: var(--dsw-alias-label-secondary);
+  color: var(--dsw-alias-label-tertiary);
   cursor: pointer;
 }
-.dsh-inplace-edit-open:disabled {
+.dsh-inplace-edit-open svg {
+  width: calc(16px + var(--dsh-content-font-delta, 0px));
+  height: calc(16px + var(--dsh-content-font-delta, 0px));
+}
+.dsh-inplace-edit-open[aria-disabled='true'] {
   cursor: default;
-  opacity: 0.55;
+  opacity: 0.4;
+}
+@media (hover: hover) {
+  .dsh-inplace-edit-open:hover {
+    background: var(--dsw-alias-interactive-bg-hover);
+    color: var(--dsw-alias-label-secondary);
+  }
+  .dsh-inplace-edit-open[aria-disabled='true']:hover {
+    background: transparent;
+    color: var(--dsw-alias-label-tertiary);
+  }
 }
 .dsh-inplace-edit-panel {
   box-sizing: border-box;
@@ -216,8 +236,18 @@ function EditTail({ turn, useChat, useSession, t, edit }: TailProps) {
       {open
         ? <EditPanel prompt={prompt} running={running} t={t} edit={edit} onClose={() => setOpen(false)} />
         : (
-          <button type="button" className="dsh-inplace-edit-open" disabled={running} onClick={() => setOpen(true)}>
-            {t('edit.action')}
+          <button
+            type="button"
+            className="dsh-inplace-edit-open"
+            aria-label={t('edit.label')}
+            title={running ? t('edit.unavailable') : t('edit.label')}
+            aria-disabled={running || undefined}
+            onClick={running ? undefined : () => setOpen(true)}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" strokeWidth={1} aria-hidden="true">
+              <path vectorEffect="non-scaling-stroke" d="M8.85596 2.19971H4.19971C3.09514 2.19971 2.19971 3.09514 2.19971 4.19971V11.8003C2.19971 12.9049 3.09514 13.8003 4.19971 13.8003H11.8003C12.9049 13.8003 13.8003 12.9049 13.8003 11.8003V7.89893" stroke="currentColor" />
+              <path vectorEffect="non-scaling-stroke" d="M7.7849 8.23878L13.888 2.13574" stroke="currentColor" />
+            </svg>
           </button>
         )}
     </div>
